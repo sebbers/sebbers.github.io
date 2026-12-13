@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales tax with agents</title>
+<meta name="description" content="How I shipped California sales tax across three payment processors in days by directing AI coding agents.">
+<style>
+  :root {
+    --bg: #ffffff; --text: #1b1d21; --muted: #5d636c; --rule: #e2e5e9;
+    --accent: #c2550a; --mark-bg: #fff1b8; --mark-text: #5a4300;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121417; --text: #e8eaed; --muted: #9aa1ab; --rule: #2a2e35;
+      --accent: #ff8a3d; --mark-bg: #4a3b00; --mark-text: #ffe38a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121417; --text: #e8eaed; --muted: #9aa1ab; --rule: #2a2e35;
+    --accent: #ff8a3d; --mark-bg: #4a3b00; --mark-text: #ffe38a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin: 2.2em 0 0.6em; }
+  .byline { color: var(--muted); margin: 0 0 2em; }
+  p, li { overflow-wrap: anywhere; }
+  ul, ol { padding-left: 1.3em; }
+  li { margin: 0.4em 0; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 3em 0; }
+  mark.needs {
+    background: var(--mark-bg); color: var(--mark-text);
+    padding: 1px 4px; border-radius: 3px; font-size: 0.92em;
+  }
+  h2.questions { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Shipping California sales tax in days with AI coding agents</h1>
+<p class="byline"><em>Sebastian Roeder</em></p>
+<h2>The problem</h2>
+<p>I built and run the store, billing and licensing platform at Digital Anarchy. A California law change means we have to start charging sales tax to California customers on January 1, 2027.</p>
+<p>It touched every path money takes through the store: checkout on Stripe, PayPal and Braintree, subscription renewals, refunds, receipts, the admin tools, and a report for filing tax returns. The plan came to 27 tickets and 99 story points. Done the usual way, I estimated two to three months.</p>
+<h2>The constraints</h2>
+<ul>
+<li><strong>Money has to be exact.</strong> Tax code fails quietly. A rounding difference of one cent, or a path that skips tax, doesn't crash anything. It shows up months later on a tax return.</li>
+<li><strong>Three processors.</strong> Each handles line items, rounding and refunds differently.</li>
+<li><strong>Refunds and reporting.</strong> A refund has to give back exactly the tax that was collected, and the tax-return report has to add up to what was charged.</li>
+<li><strong>The rate depends on the address, not the city.</strong> California has hundreds of local rates, and a mailing city doesn't tell you which one applies. We look up the rate for the exact address from the state tax agency's (CDTFA) service, with a ZIP-code table as a fallback so checkout never waits on a government API.</li>
+<li><strong>Nothing changes until launch.</strong> Everything ships behind a feature flag that keeps tax off until the effective date, and customers outside California must see no change at all.</li>
+</ul>
+<h2>What I did before any agent ran</h2>
+<p>Most of the leverage came before the first agent started. I turned the law change into a seven-phase plan and rewrote every ticket in plain language, each ending in a "How QA can check this" section with exact on-screen text and edge cases. Those sections went into the agents' briefs word for word, so the agents built against the same acceptance criteria QA would test.</p>
+<p>I also set the scope: only tickets that could be tested locally, and nothing that touched the production database. And I threw away a first attempt. An earlier single-session build passed its tests, but I hadn't reviewed it closely enough to build on it, so I started over from the main branch with a parallel setup.</p>
+<h2>How I split the work</h2>
+<p><strong>The foundation went first, alone.</strong> One agent built the tax engine that everything else calls. It was reviewed and fixed before any parallel work started.</p>
+<p><strong>Tickets that share files run in sequence; tracks that don't run in parallel.</strong> The checkout tickets all touched the same files, so they ran as one chain of branches, one after another. PayPal and the admin pages ran as separate tracks alongside it.</p>
+<p><strong>One git worktree per agent.</strong> Every builder had its own worktree and local branch, and never pushed. Each brief named the files that agent owned and the files it must not touch because another agent owned them.</p>
+<p><strong>The same core rule in every brief.</strong> An order's amount stays pre-tax, tax lives in its own field, the processor charges amount plus tax, and non-California orders get no tax field at all.</p>
+<p>Most of the tickets landed in about a day: about 20 of the 27, built by about 46 agents. Most ran in five orchestrated rounds (build, fix, build, fix, build), and a few long-running agents handled side work like debugging a 3D Secure failure. All of it was Claude; by then I had dropped ChatGPT, Codex and Cursor. I read every diff in Visual Studio Code.</p>
+<h2>The guardrails</h2>
+<ul>
+<li><strong>A coverage gate.</strong> Every agent ran the full test suite with our 100% coverage gate before every commit. Payment processors, email and external APIs were all mocked.</li>
+<li><strong>Independent review.</strong> A read-only reviewer agent checked each track's whole diff in its own throwaway worktree after every build round and every fix round. It had a checklist of how tax code goes wrong: cents vs dollars, rounding, tax added twice, any change for non-California customers. Every finding needed a failing scenario and a suggested fix. A fresh reviewer then verified every fix.</li>
+<li><strong>Me.</strong> I owned scope and design, and every merge went through me. I tested every ticket's QA steps by hand against Stripe test mode and the PayPal and Braintree sandboxes.</li>
+</ul>
+<h2>What went wrong, and how it was caught</h2>
+<p>Passing tests weren't proof. A builder reported a security fix as done with every test passing, but the reviewer found that the PayPal upgrade path still allowed free upgrades. The tests covered the changed path, not the one next to it. After that, independent review was mandatory on every branch.</p>
+<p>Across three review rounds the reviewers found 5 bugs and 22 risks. They included tax rounded per unit in one place and per line in another, a trial signup path that never attached tax (so its renewals would never have been taxed), and a race between the API and the payment webhook that could count a PayPal refund twice. A date-only effective-date setting would have started tax eight hours early.</p>
+<p>I caught a design mistake early: the plan used Stripe's tax rates instead of our own rate engine. Merging caught something review couldn't: two branches merged without a single git conflict, but each had added the same schema. The full suites after each merge caught it. A clean merge isn't a passing build.</p>
+<p>The setup failed too. Old compiled tests in a stale build folder ran during agent test runs and sent real alert emails to our QA team. I blocked emails outside production and excluded build output from test runs. A test that hung left an agent waiting forever, so every test run now has a hard time limit that kills the whole process group.</p>
+<h2>Results</h2>
+<ul>
+<li>Most of the tickets (about 20 of 27) landed in about a day, against an estimate of two to three months.</li>
+<li>About 700 new backend tests. The coverage gate held.</li>
+<li>Merged and through QA in our test environment by November 11, behind a feature flag set to the January 1, 2027 launch.</li>
+</ul>
+<h2>What I'd do differently</h2>
+<ul>
+<li><strong>Make ownership a check, not a request.</strong> A brief that says "don't touch this file" is a request. A check that fails when an agent touches files outside its assignment would have caught the duplicated schema before the merge did.</li>
+<li><strong>Gate on diff coverage.</strong> A high total coverage number can hide untested new code. Measure coverage on the lines each agent changed.</li>
+<li><strong>Write a rollback plan, not just a flag.</strong> An off switch isn't a plan for what to do if tax goes wrong after launch.</li>
+<li><strong>Time limits on every test run from the first brief</strong>, not after the first hang.</li>
+</ul>
+<h2>Public artifacts</h2>
+<p>None of the company's code is public. Two related projects are:</p>
+<ul>
+<li><strong><a href="https://github.com/sebbers/agent-workflow">agent-workflow</a></strong>: a longer write-up of the same build, the brief templates, and a small CLI for worktrees, ownership checks and diff coverage.</li>
+<li><strong><a href="https://github.com/sebbers/ca-sales-tax">ca-sales-tax</a></strong>: a separate open-source Python package, built from scratch by AI coding agents at my direction, not taken from the company code. It looks up California rates by street address and does the cent-exact tax math.</li>
+</ul>
+</main>
+</body>
+</html>

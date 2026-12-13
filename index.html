@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastian Roeder, full-stack engineer</title>
+<meta name="description" content="Senior full-stack engineer in San Francisco. Payments, billing and commerce systems in TypeScript, React and PostgreSQL.">
+<meta property="og:title" content="Sebastian Roeder, full-stack engineer">
+<meta property="og:description" content="Payments, billing and commerce systems in TypeScript, React and PostgreSQL.">
+<meta property="og:url" content="https://sebbers.github.io/">
+<link rel="canonical" href="https://sebbers.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff7a2e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' text-anchor='middle' fill='%230e1013'%3ESR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow mono">Senior full-stack engineer · San Francisco, CA</p>
+    <h1>Sebastian Roeder</h1>
+    <p class="role">I build payments, billing and commerce systems: checkout, subscriptions, licensing, refunds and tax, plus the admin tools that run them. TypeScript, React, Node.js and PostgreSQL.</p>
+    <ul class="links">
+      <li><a href="https://github.com/sebbers">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/sebastian-roeder1">LinkedIn</a></li>
+      <li><a href="mailto:sebb.roeder@gmail.com">sebb.roeder@gmail.com</a></li>
+    </ul>
+  </header>
+
+  <main id="main">
+    <section class="block" aria-labelledby="da">
+      <p class="tag mono"><span class="dot">●</span> Jun 2018 – present</p>
+      <h2 id="da">Digital Anarchy</h2>
+      <p class="section-sub">Senior Full-Stack Software Engineer at a video-software company that sells plugins for Premiere Pro and other editors. The code is private, so this section describes the work and links to public press.</p>
+
+      <div class="feature">
+        <div>
+          <h3>cloud.digitalanarchy.com</h3>
+          <p>I architected and built the company's store, billing, licensing and account platform from scratch. It is behind all of the company's online sales.</p>
+          <ul class="stats">
+            <li><b>10,000+</b> payments</li>
+            <li><b>1,200+</b> subscription renewals</li>
+            <li><b>$1.6M+</b> since the Aug 2024 launch</li>
+            <li>2026 sales <b>up 87%</b> over 2025</li>
+          </ul>
+          <p>Stripe, PayPal and Braintree, with refunds, disputes and fraud checks. I also built the admin dashboards that operations, accounting and support use to manage orders, refunds and licenses.</p>
+          <p class="cta mono"><a href="anarchy-cloud.html">Case study →</a></p>
+        </div>
+        <figure class="shot">
+          <img src="img/anarchycloud.jpg" width="1024" height="682" alt="Anarchy Cloud All Access launch image: a grid of video stills around the product name">
+          <figcaption>Launch image for the All Access subscription (press kit)</figcaption>
+        </figure>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>California sales tax, shipped in days</h3>
+          <p>Sales tax across checkout, renewals, refunds, receipts and reporting, built with AI coding agents working in parallel under a 100% test-coverage gate.</p>
+          <p class="meta">
+            <a href="https://github.com/sebbers/agent-workflow">How I run parallel agents (agent-workflow)</a>
+            <a href="ca-sales-tax-agents.html">Case study</a>
+          </p>
+        </div>
+        <div class="card">
+          <h3>ML annotation tool</h3>
+          <p>A React, TypeScript and PostgreSQL tool where reviewers correct a machine-learning model's output, from design through production launch.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:36px">Premiere Pro products</h3>
+      <p class="section-sub">Commercial plugins I built or worked on, each covered by the video trade press.</p>
+      <div class="cards">
+        <a class="card" href="shotnotes.html" style="text-decoration:none">
+          <h3>ShotNotes</h3>
+          <p>Notes and task timers anchored to timeline markers. Sole engineer; launched April 2026.</p>
+          <span class="meta">Case study →</span>
+        </a>
+        <a class="card" href="transcriptive.html" style="text-decoration:none">
+          <h3>Transcriptive</h3>
+          <p>Most of the web dashboard and all of the Stripe subscription billing for the AI transcription product.</p>
+          <span class="meta">Case study →</span>
+        </a>
+        <a class="card" href="powersearch.html" style="text-decoration:none">
+          <h3>PowerSearch</h3>
+          <p>Full-text search over Premiere Pro projects on SQLite FTS5.</p>
+          <span class="meta">Case study →</span>
+        </a>
+        <a class="card" href="effit.html" style="text-decoration:none">
+          <h3>Eff-It</h3>
+          <p>Transcript-driven profanity detection and bleeping.</p>
+          <span class="meta">Case study →</span>
+        </a>
+        <a class="card" href="data-storyteller.html" style="text-decoration:none">
+          <h3>Data Storyteller</h3>
+          <p>The charting UI for an animated data-visualization plugin, on a small team.</p>
+          <span class="meta">Case study →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="projects">
+      <h2 id="projects">Public projects</h2>
+      <p class="section-sub">Open-source projects on GitHub. The five below were built with AI coding agents: I set the scope and made the product decisions, and the agents wrote the code, checked by test suites and reviewer agents.</p>
+
+      <div class="cards">
+        <div class="card">
+          <p class="tag mono">TypeScript · Fastify · PostgreSQL · React</p>
+          <h3>Deskhand</h3>
+          <p>A store admin with a support agent built in. Anything that moves money waits for a person to approve it; the same tools are served over MCP; an eval suite measures how well a model does the job.</p>
+          <p class="meta"><a href="https://github.com/sebbers/deskhand">Repo</a><a href="https://deskhand-demo.fly.dev">Live demo</a></p>
+        </div>
+        <div class="card">
+          <p class="tag mono">TypeScript · Fastify · PostgreSQL · React</p>
+          <h3>Tally</h3>
+          <p>Reconciles Stripe payouts with bank deposits and flags payouts that don't add up to the cent. Integer cents end to end; the database enforces one match per deposit. In progress.</p>
+          <p class="meta"><a href="https://github.com/sebbers/tally">Repo</a></p>
+        </div>
+        <div class="card wide">
+          <div class="card-grid">
+            <div>
+              <p class="tag mono">Python · FastAPI demo</p>
+              <h3>ca-sales-tax</h3>
+              <p>California sales tax rates by street address, checked against an independent geocoder, with cent-exact tax and refund math. A Los Angeles mailing address can sit in West Hollywood, and a lookup by city name would charge the wrong rate.</p>
+              <p class="meta"><a href="https://github.com/sebbers/ca-sales-tax">Repo</a></p>
+            </div>
+            <figure class="shot">
+              <img src="img/ca-sales-tax-demo.jpg" width="1045" height="928" loading="lazy" alt="ca-sales-tax demo: an address with a Los Angeles mailing city resolved to West Hollywood at 11%, with the city boundary shaded on a map">
+            </figure>
+          </div>
+        </div>
+        <div class="card">
+          <p class="tag mono">Python · FastAPI · Next.js · Go</p>
+          <h3>Tillset storefront</h3>
+          <p>A full store for selling software: Stripe checkout, license keys, a renewal engine, refunds and a Postgres job queue, with tests on every money path.</p>
+          <p class="meta"><a href="https://github.com/sebbers/storefront-api">API</a><a href="https://github.com/sebbers/storefront-fe">Frontend</a><a href="https://github.com/sebbers/storefront-licenses">License service</a><a href="https://github.com/sebbers/storefront-mcp">MCP server</a></p>
+        </div>
+        <div class="card">
+          <p class="tag mono">Python CLI · Method</p>
+          <h3>agent-workflow</h3>
+          <p>How I run several coding agents on one codebase without them breaking each other's work: the rules, the brief templates, and a CLI for per-agent worktrees, file ownership and diff-coverage gates.</p>
+          <p class="meta"><a href="https://github.com/sebbers/agent-workflow">Repo</a></p>
+        </div>
+      </div>
+
+      <div class="more">
+        Also on GitHub:
+        <ul>
+          <li><a href="https://github.com/sebbers/webhook-chaos">webhook-chaos</a>: replays Stripe and PayPal webhooks the way they fail in production and checks your handler stays correct.</li>
+          <li><a href="https://github.com/sebbers/docassistant">docassistant</a>: a RAG assistant for Stripe and PayPal integration questions, with evals and guardrails.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sebastian Roeder · B.S. Information Systems, UC Riverside</p>
+    <p><a href="https://github.com/sebbers">GitHub</a> · <a href="https://www.linkedin.com/in/sebastian-roeder1">LinkedIn</a> · <a href="mailto:sebb.roeder@gmail.com">sebb.roeder@gmail.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
